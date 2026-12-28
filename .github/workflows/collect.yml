@@ -1,0 +1,21 @@
+name: collect-candidates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch collect workflow in fenglei repo
+        env:
+          TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "User-Agent: legacy-notice-relay" \
+            https://api.github.com/repos/fenglei-archive/fenglei/actions/workflows/collect.yml/dispatches \
+            -d '{"ref":"main"}' -w " HTTP:%{http_code}\n"
